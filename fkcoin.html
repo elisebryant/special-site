@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crypto App Balance - Replica (Updated)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f0f17;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 16px;
+      background: linear-gradient(180deg, #1a1f38 0%, #0f0f17 100%);
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: center;
+      padding: 32px 0 40px;
+    }
+
+    .uninvested {
+      font-size: 15px;
+      color: #a0a0c0;
+      margin-bottom: 4px;
+    }
+
+    .total-label {
+      font-size: 17px;
+      color: #818cf8;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .total-balance {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 0;
+      background: linear-gradient(90deg, #c7d2fe, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin: 24px 0 48px;
+      font-size: 15px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 600;
+      color: #e0e7ff;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-deposit {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #1e1b4b;
+    }
+
+    .btn-buy {
+      background: linear-gradient(90deg, #10b981, #34d399);
+      color: white;
+    }
+
+    .btn-withdraw {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+      color: white;
+      margin: 0 auto;
+      display: block;
+      width: fit-content;
+      padding: 14px 48px;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background: rgba(30, 35, 60, 0.7);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(120, 120, 180, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-icon {
+      font-size: 32px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(60, 60, 100, 0.4);
+    }
+
+    .card-content {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: #a0a0c0;
+      margin: 0;
+    }
+
+    .card-highlight {
+      color: #c4b5fd;
+      font-weight: 500;
+    }
+
+    .card-amount {
+      font-size: 19px;
+      font-weight: 600;
+      color: white;
+      margin-top: 6px;
+    }
+
+    .withdraw-section {
+      margin-top: 40px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="uninvested">Uninvested: £0 →</div>
+    <div class="total-label">Total Balance</div>
+    <h1 class="total-balance">£252,236.53</h1>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-value">£4,321.49</span>
+      <span class="stat-label">Total Earnings</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">£20.34</span>
+      <span class="stat-label">Earnings per day</span>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn btn-deposit">+ Deposit</button>
+    <button class="btn btn-buy">Buy</button>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">💰</div>
+    <div class="card-content">
+      <h3 class="card-title">Earn <span class="card-highlight">Market-leading rates of interest</span></h3>
+      <p class="card-subtitle">Earn up to <span class="card-highlight">7%</span> ></p>
+      <div class="card-amount">£252,236.53</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">📈</div>
+    <div class="card-content">
+      <h3 class="card-title">Invest <span class="card-highlight">Investment strategies optimised for crypto</span></h3>
+      <p class="card-subtitle">optimised ></p>
+      <div class="card-amount">£0.00</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">🔄</div>
+    <div class="card-content">
+      <h3 class="card-title">Exchange</h3>
+      <p class="card-subtitle">Buy and sell crypto with institutional exchange rates ></p>
+    </div>
+  </div>
+
+  <div class="withdraw-section">
+    <button><a href="deposit.html">WITHDRAW</a></button>
+  </div>
+
+</div>
+
+</body>
+</html>
